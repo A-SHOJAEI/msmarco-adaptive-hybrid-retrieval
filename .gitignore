@@ -1,0 +1,31 @@
+# Virtual environments
+.venv/
+venv/
+
+# Caches
+.cache/
+__pycache__/
+*.pyc
+*.pyo
+
+# Data and artifacts (large files, generated at runtime)
+artifacts/
+data/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Automation artifacts (should never be committed)
+_autopilot/
+run_summary.json
+scaffold_last_message.txt
+readme_last_message.txt
+project_plan.json
+run.log

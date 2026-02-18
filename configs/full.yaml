@@ -1,0 +1,51 @@
+run_name: msmarco_adaptive_hybrid_retrieval
+seed: 42
+deterministic: true
+device: auto
+
+paths:
+  data_root: data
+  artifacts_root: artifacts
+
+data:
+  mode: real
+  triples_subset_rows: 20000000
+  max_passages: null
+  urls:
+    collection_tar: https://msmarco.z22.web.core.windows.net/msmarcoranking/collection.tar.gz
+    queries_tar: https://msmarco.z22.web.core.windows.net/msmarcoranking/queries.tar.gz
+    qrels_train: https://msmarco.z22.web.core.windows.net/msmarcoranking/qrels.train.tsv
+    qrels_dev: https://msmarco.z22.web.core.windows.net/msmarcoranking/qrels.dev.tsv
+    triples: https://msmarco.z22.web.core.windows.net/msmarcoranking/qidpidtriples.train.full.2.tsv.gz
+  checksums: {}
+
+model:
+  backbone: intfloat/e5-base-v2
+  max_length: 128
+  normalize_embeddings: true
+
+train:
+  batch_size: 32
+  epochs: 3
+  lr: 0.00002
+  weight_decay: 0.01
+  temperature: 0.05
+  mixed_precision: true
+  grad_accum_steps: 2
+  hard_negative_refresh_every: 1
+  hard_negative_topk: 20
+  train_gate:
+    enabled: true
+    epochs: 5
+    lr: 0.001
+    candidate_topk: 200
+
+bm25:
+  backend: rank_bm25
+  k1: 0.82
+  b: 0.68
+
+eval:
+  topk: 1000
+  bootstrap_resamples: 10000
+  bootstrap_seed: 123
